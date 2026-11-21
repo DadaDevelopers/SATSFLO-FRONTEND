@@ -1,6 +1,7 @@
+import { API_BASE_URL } from "@/lib/config";
 import { Platform } from "react-native";
 
-const BASE_URL = "https://satsflo-backend.onrender.com/api/v1";
+const BASE_URL = API_BASE_URL;
 
 function fileFromUri(uri: string, name: string) {
   return {

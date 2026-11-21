@@ -1,7 +1,7 @@
 # SatsFlo API Contract
 
 > Frontend → Backend request/response reference.
-> Base URL: `https://satsflo-backend.onrender.com/api/v1`
+> Base URL: `https://satsflo-backend-production.up.railway.app/api/v1`
 > Auth header: `Authorization: Bearer <accessToken>` (marked **🔒** where required)
 
 ---

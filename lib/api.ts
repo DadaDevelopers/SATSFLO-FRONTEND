@@ -1,6 +1,7 @@
+import { API_BASE_URL } from "@/lib/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const BASE_URL = "https://satsflo-backend.onrender.com/api/v1";
+const BASE_URL = API_BASE_URL;
 
 // Paths that must never trigger a token refresh (they ARE the auth endpoints)
 const NO_REFRESH_PATHS = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/forgot-password", "/auth/verify-otp"];
