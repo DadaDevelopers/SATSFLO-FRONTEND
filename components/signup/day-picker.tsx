@@ -17,7 +17,7 @@ export function DayPicker({
   onValueChange,
   suffix = 'days',
 }: DayPickerProps) {
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const selectedIndex = values.indexOf(selectedValue);
   const { height } = useWindowDimensions();
 

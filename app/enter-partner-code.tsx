@@ -21,7 +21,7 @@ const CODE_LENGTH = 6;
 export default function EnterPartnerCodeScreen() {
   const insets = useSafeAreaInsets();
   const [code, setCode] = useState<string[]>(Array(CODE_LENGTH).fill(""));
-  const inputRefs = useRef<(TextInput | null)[]>([]);
+  const inputRefs = useRef<(React.ComponentRef<typeof TextInput> | null)[]>([]);
 
   // Check clipboard for a copied invite code on mount
   useEffect(() => {

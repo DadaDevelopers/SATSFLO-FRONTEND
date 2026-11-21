@@ -203,7 +203,7 @@ export default function JournalScreen() {
       className="flex-1"
       style={{ paddingTop: insets.top, backgroundColor: "#FF4081" }}
     >
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View className="flex-row items-center px-6 py-10">

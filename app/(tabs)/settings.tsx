@@ -434,7 +434,7 @@ export default function SettingsScreen() {
 
   return (
     <View className="flex-1 bg-[#FF4081]">
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Frame 125 — page header */}
       <View

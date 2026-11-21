@@ -201,7 +201,7 @@ export default function MyProfileScreen() {
 
   return (
     <View className="flex-1 bg-[#FF4081]">
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       <KeyboardAvoidingView
         className="flex-1"

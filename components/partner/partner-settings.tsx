@@ -167,7 +167,7 @@ export default function PartnerSettingsScreen() {
       className="flex-1"
       style={{ paddingTop: insets.top }}
     >
-      <StatusBar barStyle="light-content" backgroundColor="#4B0082" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View className="flex-row items-center px-6 py-4">

@@ -172,7 +172,7 @@ export default function PartnerDashboardScreen() {
       className="flex-1"
       style={{ paddingTop: insets.top, backgroundColor: "#3F0A66" }}
     >
-      <StatusBar barStyle="light-content" backgroundColor="#3F0A66" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View className="flex-row items-center px-6 py-4">

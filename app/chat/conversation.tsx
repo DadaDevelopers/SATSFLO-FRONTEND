@@ -141,7 +141,7 @@ export default function ConversationScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <StatusBar barStyle="light-content" backgroundColor="#ff4f93" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <ChatHeader

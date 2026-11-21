@@ -219,7 +219,7 @@ export default function CreateInvoiceScreen() {
 
   return (
     <View className="flex-1" style={{ backgroundColor: "#FF4081" }}>
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Safe area top */}
       <View style={{ height: insets.top }} />

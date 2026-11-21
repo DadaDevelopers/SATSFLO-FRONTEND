@@ -78,14 +78,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     // Drive NativeWind dark: classes by overriding the system color scheme
     // Appearance.setColorScheme is not available on web
     if (Platform.OS !== 'web') {
-      Appearance.setColorScheme(theme === 'system' ? null : theme);
+      Appearance.setColorScheme(theme === 'system' ? 'unspecified' : theme);
     }
   };
 
   // Sync on mount in case system scheme is already dark
   useEffect(() => {
     if (selectedTheme === 'system' && Platform.OS !== 'web') {
-      Appearance.setColorScheme(null);
+      Appearance.setColorScheme('unspecified');
     }
   }, []);
 

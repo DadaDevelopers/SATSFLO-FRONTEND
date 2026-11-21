@@ -94,7 +94,7 @@ export default function AllEntriesScreen() {
 
   return (
     <View className="flex-1" style={{ backgroundColor: '#FF4081', paddingTop: insets.top }}>
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View className="flex-row items-center px-5 h-14">
