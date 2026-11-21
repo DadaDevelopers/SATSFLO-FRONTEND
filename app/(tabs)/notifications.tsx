@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/lib/config";
 import { api } from "@/lib/api";
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -17,7 +18,7 @@ import {
 import { Swipeable } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const BASE_URL = "https://satsflo-backend.onrender.com/api/v1";
+const BASE_URL = API_BASE_URL;
 
 interface Notification {
   id: string;
