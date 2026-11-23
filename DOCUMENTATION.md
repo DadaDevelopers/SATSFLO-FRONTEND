@@ -601,7 +601,7 @@ Global React context providing state for the health logging flow. Wraps the enti
 Core HTTP client wrapping native `fetch`.
 
 ```ts
-Base URL: https://satsflo-backend.onrender.com/api/v1
+Base URL: https://satsflo-backend-production.up.railway.app/api/v1
 ```
 
 **Methods:**

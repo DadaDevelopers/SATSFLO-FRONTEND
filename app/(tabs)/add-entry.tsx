@@ -360,7 +360,7 @@ export default function AddEntryScreen() {
 
   return (
     <View className="flex-1" style={{ paddingTop: insets.top, backgroundColor: '#FF4081' }}>
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View className="flex-row items-center px-5 py-4">

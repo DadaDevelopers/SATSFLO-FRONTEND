@@ -65,7 +65,7 @@ export default function InvitePartnerScreen() {
 
   return (
     <View className="flex-1 bg-[#FF4081]">
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Background heart shape — anchored to root View so left/top are screen-relative */}
       <View style={{ position: "absolute", top: heartTop, left: 0 }}>

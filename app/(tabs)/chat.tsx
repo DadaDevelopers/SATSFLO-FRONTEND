@@ -120,7 +120,7 @@ export default function ChatListScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#FF4081', paddingTop: insets.top }}>
-      <StatusBar barStyle="light-content" backgroundColor="#FFC1D6" />
+      <StatusBar barStyle="light-content" />
 
       {/* Curved SVG Header — same as thread.tsx */}
       <View style={{ position: 'relative', paddingBottom: 14 }}>

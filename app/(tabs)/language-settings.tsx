@@ -46,7 +46,7 @@ export default function LanguageSettingsScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: "#FF4081" }}>
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View

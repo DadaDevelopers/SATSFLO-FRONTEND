@@ -49,7 +49,7 @@ export default function InviteFriendScreen() {
 
   return (
     <View className="flex-1 bg-[#FF4081]" style={{ paddingTop: insets.top }}>
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
       <View className="flex-row items-center px-5 pt-7">
         <TouchableOpacity onPress={() => router.push("/(tabs)/settings" as any)} accessibilityLabel="Go back">
           <Feather name="arrow-left" size={24} color="#FFFFFF" />

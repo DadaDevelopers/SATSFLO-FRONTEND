@@ -26,7 +26,7 @@ export default function StartPartnershipScreen() {
 
   return (
     <View className="flex-1 bg-[#FF4081]" style={{ paddingTop: insets.top }}>
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       <ScrollView
         className="flex-1 relative overflow-hidden"

@@ -20,7 +20,7 @@ export default function EnterCodeScreen() {
   const insets = useSafeAreaInsets();
   const { code: codeParam } = useLocalSearchParams<{ code?: string }>();
   const [code, setCode] = useState<string[]>(Array(CODE_LENGTH).fill(""));
-  const inputRefs = useRef<(TextInput | null)[]>([]);
+  const inputRefs = useRef<(React.ComponentRef<typeof TextInput> | null)[]>([]);
 
   // Pre-fill from deep link param (e.g. satsflo.app/invite?code=X9L4Q8)
   useEffect(() => {

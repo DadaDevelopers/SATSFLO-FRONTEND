@@ -3,7 +3,7 @@ import {
   View,
   TextInput,
   NativeSyntheticEvent,
-  TextInputKeyPressEventData,
+  TextInputKeyPressEvent,
 } from 'react-native';
 
 type OtpInputProps = {
@@ -13,7 +13,7 @@ type OtpInputProps = {
 };
 
 export function OtpInput({ length = 4, value, onChange }: OtpInputProps) {
-  const inputRefs = useRef<(TextInput | null)[]>([]);
+  const inputRefs = useRef<(React.ComponentRef<typeof TextInput> | null)[]>([]);
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
 
   const handleChange = (text: string, index: number) => {
@@ -28,7 +28,7 @@ export function OtpInput({ length = 4, value, onChange }: OtpInputProps) {
   };
 
   const handleKeyPress = (
-    e: NativeSyntheticEvent<TextInputKeyPressEventData>,
+    e: TextInputKeyPressEvent,
     index: number
   ) => {
     if (e.nativeEvent.key === 'Backspace') {

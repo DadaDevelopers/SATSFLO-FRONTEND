@@ -59,7 +59,7 @@ export default function PeriodLengthSettingsScreen() {
 
   return (
     <View className="flex-1 bg-[#FF4081]">
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View className="flex-row items-center px-5" style={{ marginTop: insets.top + 28 }}>

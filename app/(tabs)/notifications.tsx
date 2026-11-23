@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/lib/config";
 import { api } from "@/lib/api";
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -14,10 +15,10 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { Swipeable } from "react-native-gesture-handler";
+import ReanimatedSwipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const BASE_URL = "https://satsflo-backend.onrender.com/api/v1";
+const BASE_URL = API_BASE_URL;
 
 interface Notification {
   id: string;
@@ -132,7 +133,7 @@ export default function NotificationsScreen() {
 
   return (
     <View className="flex-1 bg-[#FF4081]" style={{ paddingTop: insets.top }}>
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View className="flex-row justify-between px-5 py-6 gap-[40px]">
@@ -207,7 +208,7 @@ export default function NotificationsScreen() {
         >
           <View className="flex flex-col gap-3 pb-8">
             {notifications.map((notification) => (
-              <Swipeable
+              <ReanimatedSwipeable
                 key={notification.id}
                 renderLeftActions={() => renderRightActions(notification.id)}
                 overshootLeft={false}
@@ -252,7 +253,7 @@ export default function NotificationsScreen() {
                     ) : null}
                   </View>
                 </View>
-              </Swipeable>
+              </ReanimatedSwipeable>
             ))}
           </View>
         </ScrollView>

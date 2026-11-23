@@ -211,7 +211,7 @@ export default function HomeScreen() {
       className="flex-1"
       style={{ paddingTop: insets.top, backgroundColor: "#FF4081" }}
     >
-      <StatusBar barStyle="light-content" backgroundColor="#FF4081" />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <HomeHeader onNotificationPress={handleNotificationPress} unreadCount={unreadCount} />
