@@ -9,7 +9,6 @@ export default function GiftTokenLayout() {
         animation: 'slide_from_right',
       }}
     >
-      <Stack.Screen name="index" />
 <Stack.Screen name="send-amount" />
       <Stack.Screen name="create-invoice" />
       <Stack.Screen name="success" />

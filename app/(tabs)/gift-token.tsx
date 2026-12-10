@@ -2,11 +2,18 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+// Figma: "Gift Token SATS" (393 x 852 frame)
+// background: linear-gradient(156.55deg, #CEDFF9 3.96%, #F7D5FF 87.93%)
 
 export default function GiftTokenScreen() {
   const insets = useSafeAreaInsets();
+  const { height: windowHeight } = useWindowDimensions();
+  // Design frame is 852 tall; shrink the illustration on shorter screens so
+  // the text and button never get pushed off-screen.
+  const illustrationScale = Math.min(1, Math.max(0.6, (windowHeight - 523) / 329));
 
   const handleBack = () => {
     router.back();
@@ -17,82 +24,161 @@ export default function GiftTokenScreen() {
   };
 
   const handleProceed = () => {
-    // Navigate to gift token wallet screen
     router.push('/(tabs)/gift-token-wallet');
   };
 
   return (
-    <LinearGradient
-      colors={['#CEDFF9', '#F7D5FF']}
-      start={{ x: 0.2, y: 0 }}
-      end={{ x: 0.8, y: 1 }}
-      className="flex-1"
-    >
-      <View className="flex-1" style={{ paddingTop: insets.top }}>
-        {/* Header */}
-        <View className="flex-row items-center justify-between px-5 py-8 mt-8">
-          {/* Back Button */}
-          <Pressable onPress={handleBack} className="p-1">
+    // A plain View owns the layout; the gradient is painted behind it as an
+    // absolutely-filled layer. On Android the LinearGradient collapsed when it
+    // was the layout container, squashing the header, text and button.
+    <View style={{ flex: 1, backgroundColor: '#E2DAFC' }}>
+      <LinearGradient
+        colors={['#CEDFF9', '#F7D5FF']}
+        locations={[0.04, 0.88]}
+        start={{ x: 0.3, y: 0 }}
+        end={{ x: 0.7, y: 1 }}
+        style={StyleSheet.absoluteFill}
+        pointerEvents="none"
+      />
+      <View style={{ flex: 1, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+        {/* Header — Frame 133: 353 wide, 28px below status bar */}
+        <View
+          style={{
+            marginTop: 28,
+            paddingHorizontal: 20,
+            height: 24,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <Pressable onPress={handleBack} hitSlop={12} style={{ width: 48 }}>
             <Feather name="arrow-left" size={24} color="#666666" />
           </Pressable>
 
-          {/* Title */}
-          <Text className="text-2xl font-inter font-medium text-[#212121] tracking-tight">
+          <Text
+            style={{
+              fontFamily: 'Inter',
+              fontWeight: '500',
+              fontSize: 20,
+              lineHeight: 24,
+              letterSpacing: -0.3,
+              color: '#212121',
+              textAlign: 'center',
+            }}
+          >
             Gift token
           </Text>
 
-          {/* Skip Button */}
-          <Pressable onPress={handleSkip}>
-            <Text className="text-xs font-inter font-medium text-[#FF4081] tracking-tight">
+          <Pressable onPress={handleSkip} hitSlop={12} style={{ width: 48, alignItems: 'flex-end' }}>
+            <Text
+              style={{
+                fontFamily: 'Inter',
+                fontWeight: '500',
+                fontSize: 12,
+                lineHeight: 15,
+                letterSpacing: -0.3,
+                color: '#FF4081',
+              }}
+            >
               Skip
             </Text>
           </Pressable>
         </View>
 
-        {/* Main Content */}
-        <View className="flex-1 items-center gap-8">
-          {/* Illustration */}
-          <View className="items-center pb-8 pt-16">
-            <Image
-              source={require('@/assets/images/bitcoingirl.png')}
-              className="w-64 h-80"
-              resizeMode="contain"
-            />
-          </View>
+        {/* Illustration — 262.58 x 329, 58px below header */}
+        <View style={{ flex: 58, minHeight: 16 }} />
+        <View style={{ alignItems: 'center' }}>
+          <Image
+            source={require('@/assets/images/bitcoingirl.png')}
+            style={{ width: 263 * illustrationScale, height: 329 * illustrationScale }}
+            resizeMode="contain"
+          />
+        </View>
 
-          {/* Text Content */}
-          <View className="items-center px-5 pt-10">
-            {/* Main Title */}
-            <Text className="text-2xl font-poppins font-semibold text-[#212121] text-center leading-8 mb-1">
+        {/* Text block — Frame 105: 44px below illustration */}
+        <View style={{ flex: 44, minHeight: 16 }} />
+        <View style={{ paddingHorizontal: 20, alignItems: 'center', gap: 24 }}>
+          <View style={{ alignItems: 'center', gap: 4 }}>
+            <Text
+              style={{
+                fontFamily: 'Poppins-SemiBold',
+                fontSize: 24,
+                lineHeight: 32,
+                color: '#212121',
+                textAlign: 'center',
+                alignSelf: 'stretch',
+              }}
+            >
               Sats are tiny pieces of{'\n'}Bitcoin 💛
             </Text>
-
-            {/* Description */}
-            <Text className="text-sm font-inter text-[#666666] text-center leading-5 mb-2 px-4">
-              They make it easy to send, save, and share value,{'\n'}it is just like gifting small bits of Bitcoin!
-            </Text>
-
-            {/* Bitcoin Conversion Info */}
-            <Text className="text-xs font-inter italic text-[#7D7D7D] text-center">
-              1 Bitcoin = 100,000,000 sats
-            </Text>
-          </View>
-
-          {/* Bottom Section */}
-          <View className="w-full items-center pb-8" style={{ paddingBottom: insets.bottom + 20 }}>
-            {/* Proceed Button */}
-            <Pressable
-              onPress={handleProceed}
-              className="w-[200px] mb-10 py-4 bg-[#FF4081] rounded-full items-center justify-center active:opacity-80 border-[0.5px] border-[#FF669A]"
+            <Text
+              style={{
+                fontFamily: 'Inter',
+                fontSize: 14,
+                lineHeight: 20,
+                color: '#666666',
+                textAlign: 'center',
+                maxWidth: 333,
+              }}
             >
-              <Text className="text-white font-inter font-medium text-[15px] text-center">
-                Proceed
-              </Text>
-            </Pressable>
-
+              They make it easy to send, save, and share value, it is just like gifting small bits
+              of Bitcoin!
+            </Text>
           </View>
+          <Text
+            style={{
+              fontFamily: 'Inter',
+              fontStyle: 'italic',
+              fontSize: 12,
+              lineHeight: 18,
+              color: '#7D7D7D',
+              textAlign: 'center',
+            }}
+          >
+            1 Bitcoin = 100,000,000 sats
+          </Text>
+        </View>
+
+        {/* Proceed button — Frame 105: 200 x 50, 62px below text block */}
+        <View style={{ flex: 62, minHeight: 24 }} />
+        {/* Frame 116: button, 8px gap, 34px home-indicator area → 48px from
+            button bottom to screen bottom (inset covers the indicator). */}
+        <View style={{ alignItems: 'center', paddingBottom: 14 }}>
+          <TouchableOpacity
+            onPress={handleProceed}
+            activeOpacity={0.8}
+            accessibilityRole="button"
+            style={{
+              width: 200,
+              minHeight: 50,
+              paddingHorizontal: 16,
+              paddingVertical: 16,
+              borderRadius: 1000,
+              backgroundColor: '#FF4081',
+              borderWidth: 0.5,
+              borderColor: '#FF669A',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Text
+              style={{
+                fontFamily: 'Inter',
+                fontWeight: '500',
+                fontSize: 15,
+                lineHeight: 18,
+                color: '#FFFFFF',
+                textAlign: 'center',
+                includeFontPadding: false,
+              }}
+            >
+              Proceed
+            </Text>
+          </TouchableOpacity>
         </View>
       </View>
-    </LinearGradient>
+    </View>
   );
 }
