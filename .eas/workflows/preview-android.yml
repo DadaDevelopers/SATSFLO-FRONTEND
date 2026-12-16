@@ -1,0 +1,38 @@
+name: Android preview APK
+
+# Runs on every push to devbranch. Start it manually from any branch with:
+#   eas workflow:run .eas/workflows/preview-android.yml
+# Add [eas skip] to a commit message to push without building.
+on:
+  push:
+    branches:
+      - devbranch
+
+# A newer push replaces a run that's still going, to save build minutes.
+concurrency:
+  group: ${{ workflow.filename }}-${{ github.ref }}
+  cancel_in_progress: true
+
+jobs:
+  checks:
+    name: Type check and tests
+    environment: preview
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Tests
+        run: npm run test:ci
+      # Advisory: Doctor starts failing whenever Expo releases a patch, which
+      # shouldn't block a build.
+      - name: Expo Doctor
+        run: npx expo-doctor || echo "Expo Doctor found issues (not blocking)"
+
+  build_android:
+    name: Build APK
+    needs: [checks]
+    type: build
+    params:
+      platform: android
+      profile: preview
