@@ -20,6 +20,10 @@ jobs:
     steps:
       - uses: eas/checkout
       - uses: eas/install_node_modules
+      # Expo generates this file locally and git ignores it, but the type check
+      # needs it (for example, for the global.css import).
+      - name: Create Expo type declarations
+        run: echo '/// <reference types="expo/types" />' > expo-env.d.ts
       - name: Type check
         run: npx tsc --noEmit
       - name: Tests
