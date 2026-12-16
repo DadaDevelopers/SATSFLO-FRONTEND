@@ -4,7 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const BASE_URL = API_BASE_URL;
 
 // Paths that must never trigger a token refresh (they ARE the auth endpoints)
-const NO_REFRESH_PATHS = ["/auth/login", "/auth/register", "/auth/refresh", "/auth/forgot-password", "/auth/verify-otp"];
+const NO_REFRESH_PATHS = ["/auth/login", "/auth/google", "/auth/register", "/auth/refresh", "/auth/forgot-password", "/auth/verify-otp"];
 
 async function doFetch(
   method: string,

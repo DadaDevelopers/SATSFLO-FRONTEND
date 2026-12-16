@@ -68,3 +68,7 @@ GoogleService-Info.plist
 # Service account key (gives full Play Store upload access)
 google-service-account.json
 *.serviceaccount.json
+
+# EAS local signing credentials
+credentials.json
+credentials/
