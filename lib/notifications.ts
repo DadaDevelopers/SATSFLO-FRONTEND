@@ -1,10 +1,12 @@
 import { isRunningInExpoGo } from "expo";
+import Constants from "expo-constants";
 import * as Device from "expo-device";
 import type * as NotificationsType from "expo-notifications";
 import { Platform } from "react-native";
 import { api } from "./api";
 
-const EAS_PROJECT_ID = "53d8d698-98b5-4f29-bd65-a353d1de0e5d";
+const EAS_PROJECT_ID: string | undefined =
+  Constants.expoConfig?.extra?.eas?.projectId;
 
 // expo-notifications requires a custom dev build in SDK 53+.
 // Skip entirely in Expo Go — loading it throws a console.error even inside

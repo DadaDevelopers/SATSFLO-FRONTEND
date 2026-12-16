@@ -65,27 +65,6 @@ export default function RootLayout() {
     }
   }, [fontsLoaded]);
 
-  // Configure Google Sign-In after the app has already mounted and the splash
-  // screen has been dismissed (no-op in Expo Go). This used to run
-  // synchronously at module scope, before fonts loaded and before the splash
-  // was ever hidden — a native hang or slow Play Services check in there
-  // (which varies a lot by Android device/OS) could block the app from ever
-  // getting past the splash screen. Running it here means the worst case is
-  // Google Sign-In failing quietly, not the whole app freezing.
-  useEffect(() => {
-    try {
-      const { isRunningInExpoGo } = require("expo");
-      if (!isRunningInExpoGo()) {
-        const { GoogleSignin } = require("@react-native-google-signin/google-signin");
-        GoogleSignin.configure({
-          webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? "",
-          iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
-          offlineAccess: true,
-        });
-      }
-    } catch {}
-  }, []);
-
   useEffect(() => {
     const goToNotifications = () => router.push("/(tabs)/notifications" as any);
 

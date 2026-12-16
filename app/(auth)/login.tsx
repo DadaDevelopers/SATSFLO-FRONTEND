@@ -4,12 +4,12 @@ import { HomeIndicatorArea } from "@/components/signup/home-indicator-area";
 import { InputField } from "@/components/signup/input-field";
 import { PrimaryButton } from "@/components/signup/primary-button";
 import { TitleSection } from "@/components/signup/title-section";
+import { useGoogleSignIn } from "@/hooks/use-google-sign-in";
 import { api } from "@/lib/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -121,63 +121,11 @@ export default function LoginScreen() {
     );
   };
 
-  const handleGoogleSignIn = () => {
-    Alert.alert("Coming Soon", "Google sign-in will be available in a future update.");
-  };
-
-  const _handleGoogleSignIn_disabled = async () => {
-    const { isRunningInExpoGo } = require("expo");
-    if (isRunningInExpoGo()) {
-      Alert.alert("Not available in Expo Go", "Google sign-in requires a development build.");
-      return;
-    }
-    setLoading(true);
-    setStatusMessage(null);
-    try {
-      const { GoogleSignin } = require("@react-native-google-signin/google-signin");
-      await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-      const result = await GoogleSignin.signIn();
-      if (result.type === "cancelled") return;
-      const idToken = result.data?.idToken;
-      if (!idToken) throw new Error("No ID token");
-
-      const { response, data } = await api.post("/auth/google", { idToken });
-
-      if (response.ok) {
-        const { accessToken, refreshToken, user } = data.data;
-        await AsyncStorage.multiSet([
-          ["accessToken", accessToken],
-          ["refreshToken", refreshToken],
-          ["user", JSON.stringify(user)],
-        ]);
-        setStatusMessage({ text: "Signed in with Google!", type: "success" });
-
-        let isPaired = false;
-        try {
-          const { response: partnerRes, data: partnerData } = await api.get("/partner", accessToken);
-          isPaired = partnerRes.ok && !!partnerData?.data?.partner;
-        } catch {}
-
-        setTimeout(() => {
-          if (isPaired) router.replace("/partner" as any);
-          else if (isPartnerFlow) router.replace("/enter-partner-code" as any);
-          else router.replace("/(tabs)");
-        }, 800);
-      } else if (response.status === 401) {
-        setStatusMessage({ text: "Google session expired. Please try again.", type: "error" });
-      } else if (response.status === 403) {
-        setStatusMessage({ text: "This account has been suspended.", type: "error" });
-      } else {
-        setStatusMessage({ text: data?.message ?? "Google sign-in failed.", type: "error" });
-      }
-    } catch (err: any) {
-      if (err.code !== "SIGN_IN_CANCELLED") {
-        setStatusMessage({ text: "Google sign-in failed. Please try again.", type: "error" });
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
+  const handleGoogleSignIn = useGoogleSignIn({
+    partnerRoute: isPartnerFlow ? "/enter-partner-code" : undefined,
+    setLoading,
+    setStatusMessage,
+  });
 
   return (
     <View

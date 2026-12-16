@@ -10,7 +10,9 @@
     },
     "preview": {
       "distribution": "internal",
+      "environment": "preview",
       "android": {
+        "credentialsSource": "local",
         "buildType": "apk"
       }
     },

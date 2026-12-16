@@ -2,6 +2,7 @@ import { BottomNavigation } from "@/components/home/bottom-navigation";
 import { TermsModal } from "@/components/terms-modal";
 import { useTheme } from "@/context/theme-context";
 import { api, clearAuthStorage } from "@/lib/api";
+import { signOutOfGoogle } from "@/lib/google-auth";
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { BlurView } from "expo-blur";
@@ -395,6 +396,7 @@ export default function SettingsScreen() {
         );
       }
     } catch {}
+    await signOutOfGoogle();
     await clearAuthStorage();
     router.replace("/how-to-use" as any);
   };
@@ -409,6 +411,7 @@ export default function SettingsScreen() {
     } catch {}
     setDeletePassword("");
     setDeleteModalVisible(false);
+    await signOutOfGoogle();
     await clearAuthStorage();
     router.replace("/how-to-use" as any);
   };
