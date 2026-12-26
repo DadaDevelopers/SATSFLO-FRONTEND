@@ -95,11 +95,14 @@ describe("LoginScreen", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     jest.useFakeTimers();
-    // Default: no existing partner pairing
-    mockedApi.get.mockResolvedValue({
-      response: { ok: false } as any,
-      data: {},
-    });
+    // Default: no existing partner pairing; health-data consent already recorded
+    mockedApi.get.mockImplementation((async (path: string) =>
+      path === "/users/consents"
+        ? {
+            response: { ok: true } as any,
+            data: { data: [{ consent_type: "health_data", granted: true }] },
+          }
+        : { response: { ok: false } as any, data: {} }) as any);
   });
 
   afterEach(() => {
@@ -191,6 +194,29 @@ describe("LoginScreen", () => {
     jest.runAllTimers();
 
     expect(mockReplace).toHaveBeenCalledWith("/(tabs)");
+  });
+
+  it("sends accounts without health-data consent to the consent screen", async () => {
+    mockedApi.get.mockImplementation((async (path: string) =>
+      path === "/users/consents"
+        ? { response: { ok: true } as any, data: { data: [] } }
+        : { response: { ok: false } as any, data: {} }) as any);
+    mockedApi.post.mockResolvedValue({
+      response: { ok: true } as any,
+      data: { data: { accessToken: "access", refreshToken: "refresh", user: { id: 1 } } },
+    });
+
+    const { getByPlaceholderText, getByText } = render(<LoginScreen />);
+    fillForm(getByPlaceholderText);
+    fireEvent.press(getByText("Sign In"));
+
+    await waitFor(() => expect(getByText("Login successful!")).toBeTruthy());
+    jest.runAllTimers();
+
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: "/(auth)/consent",
+      params: { next: "/(tabs)" },
+    });
   });
 
   it("shows API error message on failed login", async () => {
