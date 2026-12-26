@@ -22,69 +22,77 @@ type Props = {
 };
 
 // ─── Content ──────────────────────────────────────────────────────────────────
+// Bump this whenever the text below changes materially; it is stored with each consent record.
+export const POLICY_VERSION = "2026-12";
+// Must be a mailbox that actually receives mail (privacy requests are sent here).
+const CONTACT_EMAIL = "hello@satsflo.app";
+
 const TERMS_SECTIONS = [
   {
     heading: "1.  YOUR HEALTH DATA",
-    body: "We collect cycle dates, symptoms, moods, and notes you log. This data is encrypted on your device and stored securely. We never sell, rent, or share your personal health information with advertisers or third parties without your explicit consent.",
+    body: "SatsFlo collects the cycle dates, symptoms, moods, medications and notes you choose to log. This is sensitive health information. We process it only to run the features you use, and only with your explicit consent, which you give when you create your account and can withdraw at any time by deleting your account. We do not sell your data or share it with advertisers.",
   },
   {
-    heading: "2.  How We Use Your Data",
-    body: "Your data is used exclusively to power your personal cycle predictions, health insights, and in-app features. Aggregated, de-identified data may be used to improve our prediction models; you can opt out of this at any time in Settings.",
+    heading: "2.  HOW WE USE YOUR DATA",
+    body: "Your data is used to provide your cycle predictions, insights, reminders and the features you turn on, such as partner sharing. We do not use your health data for advertising.",
   },
   {
     heading: "3.  YOUR RIGHTS",
-    body: "You may request a full export of your data, correct any inaccuracies, or permanently delete your account and all associated data at any time from Settings → Account → Delete account. Deletion is irreversible and completed within 30 days.",
+    body: `Under the Kenya Data Protection Act 2019 you can access, correct, export and delete your data. You can delete your account and health data yourself in Settings, and it is erased immediately. To request a copy of your data or to exercise any other right, email ${CONTACT_EMAIL}. You may also complain to the Office of the Data Protection Commissioner (odpc.go.ke).`,
   },
   {
     heading: "4.  AGE REQUIREMENT",
-    body: "You must be at least 13 years of age to use this app. If you are under 18, please review these terms with a trusted adult before continuing.",
+    body: "You must be 18 or older to use SatsFlo. Under Kenyan law a person under 18 is a child and needs a parent or guardian to consent to the processing of their data, which this app does not yet support.",
   },
   {
     heading: "5.  HEALTH DISCLAIMER",
-    body: "Our insights are for informational purposes only and do not constitute medical advice. Always consult a qualified healthcare professional for medical decisions.",
+    body: "SatsFlo is not a medical device and does not diagnose, treat or cure any condition. Predictions are estimates for information only and are not medical advice. Always consult a qualified healthcare professional for medical decisions, and do not rely on the app for contraception.",
   },
   {
     heading: "6.  NOTIFICATIONS",
-    body: "By creating an account, you agree to receive cycle predictions and optional health reminders via push notifications. You can manage or disable notifications at any time in your device settings.",
+    body: "If you allow push notifications on your device, we send cycle predictions and reminders. You can turn them off at any time in your device settings.",
   },
   {
     heading: "7.  CHANGES TO THESE TERMS",
-    body: "We may update these terms from time to time. We'll notify you of significant changes via the app or email. Continued use after changes means you accept the updated terms.",
+    body: "We may update these terms. For material changes we will ask for your consent again in the app.",
   },
 ];
 
 const PRIVACY_SECTIONS = [
   {
-    heading: "1.  WHAT WE COLLECT",
-    body: "We collect your name, email address, and the health data you log including cycle dates, symptoms, moods, and notes. We also collect anonymised usage data to improve the app experience.",
+    heading: "1.  WHO WE ARE",
+    body: `SatsFlo is the controller of your personal data. Contact: ${CONTACT_EMAIL}.`,
   },
   {
-    heading: "2.  HOW WE STORE IT",
-    body: "All personal health data is encrypted at rest and in transit using AES-256 encryption. Your data is stored on secure, globally distributed servers with strict access controls.",
+    heading: "2.  WHAT WE COLLECT",
+    body: "Your name and email address (or Google account details if you sign in with Google), a password (stored only as a one-way hash), the health information you log (cycle dates, symptoms, moods, medications, notes, photos you add to journal entries), your avatar if you upload one, messages you send in chat, your device push-notification token, and wallet or reward details if you use those features.",
   },
   {
-    heading: "3.  WHO CAN SEE IT",
-    body: "Only you can access your personal health data. Our team may work with anonymised, aggregated data to improve predictions. We never share identifiable data with third parties without your explicit consent.",
+    heading: "3.  HOW WE PROTECT IT",
+    body: "Data travels over encrypted connections (TLS). Sensitive free-text and health fields (notes, triggers, health conditions and medications) are additionally encrypted in our database. Access to our systems is restricted to authorised team members. No system is perfectly secure; if a breach affects you we will notify you and the Data Protection Commissioner as the law requires.",
   },
   {
-    heading: "4.  INTERNATIONAL TRANSFERS",
-    body: "As a global product, your data may be processed in countries outside Kenya. Where this occurs, we ensure equivalent data protection safeguards are in place in accordance with the Kenya DPA 2019.",
+    heading: "4.  WHO PROCESSES IT AND WHERE",
+    body: "We use service providers to run SatsFlo: Railway (hosting and database, United States), Cloudinary (image storage), Google Firebase (push notifications and Google sign-in), Resend (email) and Blink (Bitcoin Lightning payments). Your data is therefore processed outside Kenya, including in the United States, which may not have data protection equal to Kenya's. By giving consent at sign-up you agree to this transfer.",
   },
   {
-    heading: "5.  COOKIES & ANALYTICS",
-    body: "We use minimal analytics to understand app usage in aggregate. We do not use advertising trackers or sell data to ad networks of any kind.",
+    heading: "5.  WHO CAN SEE IT",
+    body: "Only you, unless you turn on partner sharing, in which case your partner sees only the items you choose to share. Community posts and chat messages you send are visible to the people you send them to. We never sell your data.",
   },
   {
-    heading: "6.  YOUR RIGHTS",
-    body: "Under the Kenya Data Protection Act 2019 and applicable global laws, you have the right to access, correct, port, or delete your data. To exercise these rights, contact us at info@satsflo.app, we respond within 48 hours.",
+    heading: "6.  HOW LONG WE KEEP IT",
+    body: "We keep your data while your account is active. When you delete your account, your personal and health data is erased immediately and your account is anonymised. Payment and reward records that we must keep for legal and accounting reasons are retained without your name or email.",
   },
   {
-    heading: "7.  POLICY UPDATES",
-    body: "We may update this policy occasionally. We'll notify you of material changes via the app or email. Your continued use of Satsflo after changes constitutes acceptance of the revised policy.",
+    heading: "7.  YOUR RIGHTS AND COMPLAINTS",
+    body: `You have the right to access, correct, export, restrict, object to processing of, and erase your data, and to withdraw consent at any time. Email ${CONTACT_EMAIL}. If you are unhappy with our response you can complain to the Office of the Data Protection Commissioner, Kenya (odpc.go.ke).`,
+  },
+  {
+    heading: "8.  POLICY UPDATES",
+    body: "We will update this policy when our practices change and ask for your consent again for material changes. The version of this policy you agreed to is recorded with your account.",
   },
 ];
 
-// ─── Component ────────────────────────────────────────────────────────────────
 export function TermsModal({
   visible,
   onAgree,

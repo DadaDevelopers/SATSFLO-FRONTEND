@@ -36,6 +36,7 @@
         "android.permission.READ_MEDIA_IMAGES"
       ],
       "package": "com.dadadevelopers.satsflo",
+      "allowBackup": false,
       "googleServicesFile": "./google-services.json",
       "intentFilters": [
         {

@@ -2,13 +2,14 @@ import { BottomNavigation } from "@/components/home/bottom-navigation";
 import { TermsModal } from "@/components/terms-modal";
 import { useTheme } from "@/context/theme-context";
 import { api, clearAuthStorage } from "@/lib/api";
-import { signOutOfGoogle } from "@/lib/google-auth";
+import { getGoogleIdToken, signOutOfGoogle } from "@/lib/google-auth";
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { BlurView } from "expo-blur";
 import { router, useFocusEffect } from "expo-router";
 import React, { useCallback, useState } from "react";
 import {
+  Alert,
   Image,
   Modal,
   Pressable,
@@ -401,19 +402,58 @@ export default function SettingsScreen() {
     router.replace("/how-to-use" as any);
   };
 
+  const [deleting, setDeleting] = useState(false);
+
+  // Permanently deletes the account on the server FIRST; the phone is only wiped on success,
+  // so a wrong password or network error can never leave the data behind while looking deleted.
+  // Password accounts confirm with their password; Google-only accounts re-confirm with Google.
   const handleDeleteAccount = async () => {
-    if (!deletePassword.trim()) return;
+    if (deleting) return;
+    setDeleting(true);
     try {
       const token = await AsyncStorage.getItem("accessToken");
-      if (token) {
-        await api.delete("/users/account", { password: deletePassword }, token);
+      if (!token) {
+        Alert.alert("Session expired", "Please log in again, then retry.");
+        return;
       }
-    } catch {}
-    setDeletePassword("");
-    setDeleteModalVisible(false);
-    await signOutOfGoogle();
-    await clearAuthStorage();
-    router.replace("/how-to-use" as any);
+
+      let body: Record<string, unknown>;
+      if (deletePassword.trim()) {
+        body = { password: deletePassword };
+      } else {
+        const google = await getGoogleIdToken();
+        if (google.status === "cancelled") return;
+        if (google.status !== "success") {
+          Alert.alert(
+            "Confirmation needed",
+            "Enter your password to confirm. If you signed up with Google, confirm with your Google account.",
+          );
+          return;
+        }
+        body = { idToken: google.idToken };
+      }
+
+      const { response, data } = await api.delete("/users/account", body, token);
+      if (!response.ok) {
+        Alert.alert(
+          "Could not delete account",
+          response.status === 401
+            ? "That confirmation was not accepted. Please try again."
+            : data?.message || "Something went wrong. Please try again.",
+        );
+        return;
+      }
+
+      setDeletePassword("");
+      setDeleteModalVisible(false);
+      await signOutOfGoogle();
+      await clearAuthStorage();
+      router.replace("/how-to-use" as any);
+    } catch {
+      Alert.alert("Network error", "Could not reach the server. Your account was not deleted.");
+    } finally {
+      setDeleting(false);
+    }
   };
 
   const handleTabPress = (tab: TabName) => {
@@ -1077,8 +1117,10 @@ export default function SettingsScreen() {
 
             {/* Warning text */}
             <Text className="font-inter text-base leading-6 text-[#222222] text-center mt-5 mb-5 px-12">
-              Are you sure you want to delete this account? All data will be
-              accessible for only 30 days after confirmation.
+              This permanently deletes your account and your health data. It
+              cannot be undone. Only records we must keep for legal or
+              accounting reasons (such as payment records) are retained, and
+              they are no longer linked to your name or email.
             </Text>
 
             {/* Password confirmation */}
@@ -1086,7 +1128,7 @@ export default function SettingsScreen() {
               <TextInput
                 value={deletePassword}
                 onChangeText={setDeletePassword}
-                placeholder="Enter your password to confirm"
+                placeholder="Password (leave empty to confirm with Google)"
                 placeholderTextColor="#999"
                 secureTextEntry
                 className="bg-[#FFE0EB] rounded-xl px-4 h-12 text-sm text-[#1E1E1E]"
@@ -1110,6 +1152,7 @@ export default function SettingsScreen() {
 
               <TouchableOpacity
                 onPress={handleDeleteAccount}
+                disabled={deleting}
                 activeOpacity={0.8}
                 className="flex-1 h-[50px] bg-[#C62828] rounded-full items-center justify-center"
               >

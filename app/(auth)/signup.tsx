@@ -5,7 +5,7 @@ import { HomeIndicatorArea } from "@/components/signup/home-indicator-area";
 import { InputField } from "@/components/signup/input-field";
 import { PrimaryButton } from "@/components/signup/primary-button";
 import { TitleSection } from "@/components/signup/title-section";
-import { TermsModal } from "@/components/terms-modal";
+import { POLICY_VERSION, TermsModal } from "@/components/terms-modal";
 import { useGoogleSignIn } from "@/hooks/use-google-sign-in";
 import { api } from "@/lib/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -59,6 +59,7 @@ export default function SignupScreen() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [agreeToTerms, setAgreeToTerms] = useState(false);
+  const [consentHealth, setConsentHealth] = useState(false);
   const [termsModalVisible, setTermsModalVisible] = useState(false);
   const [termsInitialTab, setTermsInitialTab] = useState<"terms" | "privacy">("terms");
   const [loading, setLoading] = useState(false);
@@ -73,7 +74,8 @@ export default function SignupScreen() {
     password.trim() !== "" &&
     confirmPassword.trim() !== "" &&
     password === confirmPassword &&
-    agreeToTerms;
+    agreeToTerms &&
+    consentHealth;
 
   const handleNext = async () => {
     if (!isFormValid) return;
@@ -98,6 +100,24 @@ export default function SignupScreen() {
         if (refreshToken) tokenPairs.push(["refreshToken", refreshToken]);
         if (user) tokenPairs.push(["user", JSON.stringify(user)]);
         if (tokenPairs.length > 0) await AsyncStorage.multiSet(tokenPairs);
+        // Record what the user agreed to (Kenya DPA: controller must be able to prove consent)
+        if (accessToken) {
+          Promise.resolve(
+            api.post(
+              "/users/consents",
+              {
+                policy_version: POLICY_VERSION,
+                consents: [
+                  { type: "terms", granted: true },
+                  { type: "privacy", granted: true },
+                  { type: "health_data", granted: true },
+                  { type: "age_confirmation", granted: true },
+                ],
+              },
+              accessToken,
+            ),
+          ).catch(() => {});
+        }
         setStatusMessage({
           text: "Account created successfully!",
           type: "success",
@@ -272,6 +292,13 @@ export default function SignupScreen() {
                       autoComplete="new-password"
                     />
                   </View>
+
+                  {/* Separate, explicit consent for sensitive health data (Kenya DPA) */}
+                  <Checkbox
+                    checked={consentHealth}
+                    onToggle={() => setConsentHealth(!consentHealth)}
+                    label="I am 18 or older. I consent to SatsFlo processing my health information (cycle, symptoms, mood, notes), including on servers outside Kenya, as described in the Privacy Policy. I can withdraw this by deleting my account."
+                  />
 
                   {/* Checkbox */}
                   <Checkbox
