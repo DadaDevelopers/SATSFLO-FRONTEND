@@ -30,9 +30,12 @@ const setStatusMessage = jest.fn();
 const reply = (status: number, data: any = {}) =>
   ({ response: { ok: status < 400, status } as any, data });
 
+let consent: any;
+
 function mockGet(partner: any, profile: any) {
   mockedApi.get.mockImplementation(async (path: string) => {
-    const result = path === "/partner" ? partner : profile;
+    const result =
+      path === "/partner" ? partner : path === "/users/consents" ? consent : profile;
     if (result instanceof Error) throw result;
     return result;
   });
@@ -52,6 +55,7 @@ describe("useGoogleSignIn", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     jest.useFakeTimers();
+    consent = reply(200, { data: [{ consent_type: "health_data", granted: true }] });
     jest.spyOn(console, "warn").mockImplementation(() => {});
     process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID = "web-client-id";
     mockSignIn.mockResolvedValue({ type: "success", data: { idToken: "google-token" } });
@@ -74,6 +78,20 @@ describe("useGoogleSignIn", () => {
       ["refreshToken", "r"],
       ["user", JSON.stringify({ id: 1 })],
     ]);
+  });
+
+  it.each([
+    ["no consent recorded", reply(200, { data: [] })],
+    ["consent withdrawn", reply(200, { data: [{ consent_type: "health_data", granted: false }] })],
+    ["consent check fails", reply(500)],
+    ["consent check offline", new Error("offline")],
+  ])("asks for health-data consent before entering the app (%s)", async (_name, result) => {
+    consent = result;
+    await run();
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: "/(auth)/consent",
+      params: { next: "/(tabs)" },
+    });
   });
 
   it("sends returning users home", async () => {

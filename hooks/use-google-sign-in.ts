@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { routeAfterAuth } from "@/lib/consent";
 import { getGoogleIdToken, signOutOfGoogle } from "@/lib/google-auth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
@@ -74,7 +75,9 @@ export function useGoogleSignIn({ partnerRoute, setLoading, setStatusMessage }: 
       setStatusMessage({ text: "Signed in with Google!", type: "success" });
 
       const destination = await getDestination(accessToken, partnerRoute);
-      setTimeout(() => router.replace(destination as any), 800);
+      // Every Google account must give explicit health-data consent before using the app.
+      const target = await routeAfterAuth(accessToken, destination);
+      setTimeout(() => router.replace(target as any), 800);
     } catch {
       setStatusMessage({
         text: "Couldn't reach the server. Please check your connection and try again.",

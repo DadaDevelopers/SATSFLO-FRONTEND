@@ -4,6 +4,7 @@ import { HomeIndicatorArea } from "@/components/signup/home-indicator-area";
 import { InputField } from "@/components/signup/input-field";
 import { PrimaryButton } from "@/components/signup/primary-button";
 import { TitleSection } from "@/components/signup/title-section";
+import { routeAfterAuth } from "@/lib/consent";
 import { useGoogleSignIn } from "@/hooks/use-google-sign-in";
 import { api } from "@/lib/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -88,14 +89,16 @@ export default function LoginScreen() {
           isPaired = partnerRes.ok && !!partnerData?.data?.partner;
         } catch {}
 
+        const destination = isPaired
+          ? "/partner"
+          : isPartnerFlow
+            ? "/enter-partner-code"
+            : "/(tabs)";
+        // Accounts without recorded health-data consent (e.g. created before it existed) are asked first.
+        const target = await routeAfterAuth(accessToken, destination);
+
         setTimeout(() => {
-          if (isPaired) {
-            router.replace("/partner" as any);
-          } else if (isPartnerFlow) {
-            router.replace("/enter-partner-code" as any);
-          } else {
-            router.replace("/(tabs)");
-          }
+          router.replace(target as any);
         }, 800);
       } else {
         const message = data?.message || data?.error || "Failed to sign in.";
