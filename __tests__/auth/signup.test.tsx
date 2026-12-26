@@ -62,7 +62,7 @@ jest.mock("@/components/signup/checkbox", () => {
     Checkbox: ({ label, onToggle }: any) =>
       React.createElement(
         TouchableOpacity,
-        { onPress: onToggle, testID: "agree-checkbox" },
+        { onPress: onToggle, testID: label ? "health-consent-checkbox" : "agree-checkbox" },
         React.createElement(Text, null, label ?? "I agree"),
       ),
   };
@@ -94,6 +94,7 @@ function fillValidForm(
   fireEvent.changeText(getByPlaceholderText("Password"), "Password1!");
   fireEvent.changeText(getByPlaceholderText("Confirm Password"), "Password1!");
   fireEvent.press(getByTestId("agree-checkbox")); // toggle agreeToTerms
+  fireEvent.press(getByTestId("health-consent-checkbox")); // explicit health-data consent
 }
 
 // ── Tests ─────────────────────────────────────────────────────────────────────
@@ -148,6 +149,19 @@ describe("SignupScreen", () => {
       "Different1!",
     );
     fireEvent.press(getByTestId("agree-checkbox"));
+    fireEvent.press(getByText("Sign up"));
+    expect(mockedApi.post).not.toHaveBeenCalled();
+  });
+
+  it("does not submit without the separate health-data consent", () => {
+    const { getByPlaceholderText, getByTestId, getByText } = render(
+      <SignupScreen />,
+    );
+    fireEvent.changeText(getByPlaceholderText("Name"), "Jane");
+    fireEvent.changeText(getByPlaceholderText("Email"), "jane@example.com");
+    fireEvent.changeText(getByPlaceholderText("Password"), "Password1!");
+    fireEvent.changeText(getByPlaceholderText("Confirm Password"), "Password1!");
+    fireEvent.press(getByTestId("agree-checkbox")); // terms only
     fireEvent.press(getByText("Sign up"));
     expect(mockedApi.post).not.toHaveBeenCalled();
   });

@@ -48,6 +48,27 @@ export default function SelectWalletScreen() {
       Alert.alert('Select Wallet', 'Please select a wallet to continue.');
       return;
     }
+    // The recipient and amount can arrive through a deep link, so never send without the
+    // user explicitly confirming exactly who gets how much.
+    const sats = Number.parseInt(String(amount_sats ?? ''), 10);
+    if (lightning_address && (!Number.isSafeInteger(sats) || sats < 1)) {
+      Alert.alert('Invalid amount', 'The payment amount is not valid.');
+      return;
+    }
+    if (lightning_address) {
+      const confirmed = await new Promise<boolean>((resolve) =>
+        Alert.alert(
+          'Confirm payment',
+          `Send ${sats.toLocaleString()} sats to\n${lightning_address}?\n\nOnly continue if you started this payment yourself.`,
+          [
+            { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+            { text: 'Send', style: 'destructive', onPress: () => resolve(true) },
+          ],
+          { cancelable: true, onDismiss: () => resolve(false) }
+        )
+      );
+      if (!confirmed) return;
+    }
     setSending(true);
     try {
       const token = await AsyncStorage.getItem('accessToken');
